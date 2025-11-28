@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>savelife.in</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font Comfortaa -->
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <img src="logo.jpg" class="logo-img">
+            <h1>savelife.in</h1>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <h2>Donate Blood, Save a Life</h2>
+        <p>Your kindness today can save someone’s tomorrow.</p>
+        <a href="#login" class="btn">Login</a>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+        <h2>About Us</h2>
+        <p>
+            SaveLife.in connects voluntary blood donors with people in urgent need. 
+            Our mission is to make the blood donation process simple, fast, and trustworthy.
+        </p>
+    </section>
+
+    <!-- LOGIN -->
+    <section id="login" class="login-box">
+        <h2>Login</h2>
+
+        <form onsubmit="saveDetails(event)">
+            <label>Name</label>
+            <input id="username" type="text" required>
+
+            <label>Blood Group</label>
+            <select id="userblood">
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>O+</option>
+                <option>O-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+            </select>
+
+            <label>Password</label>
+            <input type="password" required>
+
+            <button type="submit" class="btn">Login</button>
+        </form>
+    </section>
+
+    <!-- USER DETAILS -->
+    <section id="user-details" class="details">
+        <h2>User Details</h2>
+
+        <p><b>Name:</b> <span id="displayName">User</span></p>
+        <p><b>Blood Group:</b> <span id="displayBlood">-</span></p>
+        <p><b>Last Donation:</b> 4 months ago</p>
+
+        <a href="#request-blood" class="btn small">Request Blood</a>
+        <a href="#donate" class="btn small">Donate Blood</a>
+    </section>
+
+    <!-- REQUEST BLOOD -->
+    <section id="request-blood" class="request-box">
+        <h2>Request Blood</h2>
+
+        <label>Select Blood Group</label>
+        <select id="bloodType">
+            <option>A+</option>
+            <option>A-</option>
+            <option>B+</option>
+            <option>B-</option>
+            <option>O+</option>
+            <option>O-</option>
+            <option>AB+</option>
+            <option>AB-</option>
+        </select>
+
+        <label>Time Duration (hours)</label>
+        <input id="hours" type="number" placeholder="Enter hours">
+
+        <button class="btn" onclick="requestBlood()">Request Blood</button>
+
+        <p id="requestMessage" class="msg"></p>
+    </section>
+
+    <!-- DONATE BLOOD -->
+    <section id="donate" class="donate-box">
+        <h2>Donate Blood</h2>
+        <p>Thank you for choosing to donate ❤️</p>
+
+        <button class="btn" onclick="donate()">Donate Now</button>
+
+        <p id="donateMessage" class="msg"></p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>Contact: support@savelife.in</p>
+
+        <div class="footer-social">
+            <a href="#"> Instagram</a> |
+            <a href="#"> X</a> |
+            <a href="#"> Facebook</a> |
+            <a href="#"> Threads</a>
+        </div>
+
+        <p>Donate Blood, Save Lives.</p>
+        <p>© 2025 savelife.in</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        /* SAVE NAME + BLOOD GROUP */
+        function saveDetails(event) {
+            event.preventDefault();
+
+            let name = document.getElementById("username").value;
+            let blood = document.getElementById("userblood").value;
+
+            document.getElementById("displayName").innerText = name;
+            document.getElementById("displayBlood").innerText = blood;
+
+            window.location.href = "#user-details";
+        }
+
+        /* REQUEST BLOOD */
+        function requestBlood() {
+            let type = document.getElementById("bloodType").value;
+            let hrs = document.getElementById("hours").value;
+
+            document.getElementById("requestMessage").innerText =
+                "Searching for " + type + " blood. Time frame: " + hrs + 
+                " hours. We will notify you shortly.";
+        }
+
+        /* DONATE BLOOD */
+        function donate() {
+            let name = document.getElementById("displayName").innerText;
+
+            document.getElementById("donateMessage").innerText =
+                "Dear " + name + "! 🎉 , thank you for saving a life by your valuable act of blood donation❤️\nWe will send you a confirmation mail to your registered mail id shortly!";
+        }
+
+    </script>
+
+</body>
+</html>
+
+
