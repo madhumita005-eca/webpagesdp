@@ -4,13 +4,13 @@
     <title>savelife.in</title>
     <link rel="stylesheet" href="style.css">
 
-    <!-- Google Font Comfortaa -->
+    
     <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-    <!-- HEADER -->
+    
     <header>
         <div class="logo">
             <img src="logo.jpg" class="logo-img">
@@ -18,14 +18,13 @@
         </div>
     </header>
 
-    <!-- HERO -->
+
     <section id="home" class="hero">
         <h2>Donate Blood, Save a Life</h2>
         <p>Your kindness today can save someone’s tomorrow.</p>
         <a href="#login" class="btn">Login</a>
     </section>
 
-    <!-- ABOUT -->
     <section id="about" class="about">
         <h2>About Us</h2>
         <p>
@@ -34,7 +33,7 @@
         </p>
     </section>
 
-    <!-- LOGIN -->
+    
     <section id="login" class="login-box">
         <h2>Login</h2>
 
@@ -61,7 +60,6 @@
         </form>
     </section>
 
-    <!-- USER DETAILS -->
     <section id="user-details" class="details">
         <h2>User Details</h2>
 
@@ -73,7 +71,6 @@
         <a href="#donate" class="btn small">Donate Blood</a>
     </section>
 
-    <!-- REQUEST BLOOD -->
     <section id="request-blood" class="request-box">
         <h2>Request Blood</h2>
 
@@ -97,7 +94,6 @@
         <p id="requestMessage" class="msg"></p>
     </section>
 
-    <!-- DONATE BLOOD -->
     <section id="donate" class="donate-box">
         <h2>Donate Blood</h2>
         <p>Thank you for choosing to donate ❤️</p>
@@ -107,7 +103,6 @@
         <p id="donateMessage" class="msg"></p>
     </section>
 
-    <!-- FOOTER -->
     <footer>
         <p>Contact: support@savelife.in</p>
 
@@ -122,10 +117,9 @@
         <p>© 2025 savelife.in</p>
     </footer>
 
-    <!-- JAVASCRIPT -->
     <script>
 
-        /* SAVE NAME + BLOOD GROUP */
+    
         function saveDetails(event) {
             event.preventDefault();
 
@@ -138,7 +132,7 @@
             window.location.href = "#user-details";
         }
 
-        /* REQUEST BLOOD */
+      
         function requestBlood() {
             let type = document.getElementById("bloodType").value;
             let hrs = document.getElementById("hours").value;
@@ -148,7 +142,7 @@
                 " hours. We will notify you shortly.";
         }
 
-        /* DONATE BLOOD */
+      
         function donate() {
             let name = document.getElementById("displayName").innerText;
 
